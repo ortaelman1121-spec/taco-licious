@@ -79,14 +79,14 @@ public class UserInterface {
             String choice = scanner.nextLine().trim();
 
             switch (choice) {
-                case "1" -> System.out.println("Adding taco");
+                case "1" -> addTaco();
                 case "2" -> addDrink();
                 case "3" -> addChipsAndSalsa();
                 case "4" -> {
                     checkout();
 
                     //return to the home screen if the order is completed or canceled
-                    if (currentOrder == null){
+                    if (currentOrder == null) {
                         return;
                     }
                 }
@@ -162,7 +162,7 @@ public class UserInterface {
             default -> "";
         };
         //prevent invalid selections
-        if (salsaType.isEmpty()){
+        if (salsaType.isEmpty()) {
             System.out.println("Invalid salsa selection.");
             return;
         }
@@ -173,10 +173,11 @@ public class UserInterface {
 
         System.out.println("Chips & salsa added successfully!!");
     }
+
     private void checkout() {
 
         //prevent customers from checking out with an empty order
-        if (currentOrder.isEmpty()){
+        if (currentOrder.isEmpty()) {
             System.out.println("Cannot checkout with an empty order.");
             return;
         }
@@ -190,8 +191,8 @@ public class UserInterface {
         System.out.println("Enter your selection: ");
 
         String choice = scanner.nextLine().trim();
-        switch (choice){
-            case "1" ->{
+        switch (choice) {
+            case "1" -> {
                 //save the completed order as a receipt
                 receiptFileManager.saveReceipt(currentOrder);
 
@@ -204,6 +205,145 @@ public class UserInterface {
                 System.out.println("Order Canceled");
             }
             default -> System.out.println("Invalid selection");
+        }
+    }
+
+    private void addTaco() {
+
+        //display the available shell options
+        System.out.println("=========ADD TACO=======");
+        System.out.println("1) Corn");
+        System.out.println("2) Flour");
+        System.out.println("3) Hard Shell");
+        System.out.println("4) Bowl");
+        System.out.println("Select your shell: ");
+
+        String choice = scanner.nextLine().trim();
+
+        //convert the selection into a shell type
+        String shell = switch (choice) {
+            case "1" -> "corn";
+            case "2" -> "Flour";
+            case "3" -> "Hard Shell";
+            case "4" -> "Bowl";
+            default -> "";
+        };
+
+        //prevent invalid shell selections
+        if (shell.isEmpty()) {
+            System.out.println("Invalid shell selection.");
+            return;
+        }
+        //display taco sizes and base prices
+        System.out.println("1) Single Taco - $3.50");
+        System.out.println("2) 3-Taco Plate - $5.00");
+        System.out.println("3) Burrito - $8.50");
+        System.out.print("Select your size: ");
+
+        choice = scanner.nextLine().trim();
+
+        //convert the selection into a taco size
+        String size = switch (choice) {
+            case "1" -> "Single Taco";
+            case "2" -> "3-Taco Plate";
+            case "3" -> "Burrito";
+            default -> "";
+        };
+
+        //prevent invalid size selections
+        if (size.isEmpty()) {
+            System.out.println("Invalid taco size.");
+            return;
+        }
+        //create the taco using the customers selections
+        Taco taco = new Taco(shell, size);
+        //ask the customer to select their MEATS
+        System.out.println("===== SELECT MEATS =====");
+
+        addPaidTopping(taco, "Carne Asada", "Meat");
+        addPaidTopping(taco, "Al Pastor", "Meat");
+        addPaidTopping(taco, "Carnitas", "Meat");
+        addPaidTopping(taco, "Pollo", "Meat");
+        addPaidTopping(taco, "Chorizo", "Meat");
+        addPaidTopping(taco, "Pescado", "Meat");
+
+        //ask customer to select their cheeses
+        System.out.println("===== SELECT CHEESES =====");
+
+        addPaidTopping(taco, "Queso Fresco", "Cheese");
+        addPaidTopping(taco, "Oaxaca", "Cheese");
+        addPaidTopping(taco, "Cotija", "Cheese");
+        addPaidTopping(taco, "Cheddar", "Cheese");
+
+        //ask custo to select regular toppings
+        System.out.println("===== SELECT TOPPINGS =====");
+
+        addPaidTopping(taco, "Lettuce", "Regular");
+        addPaidTopping(taco, "Cilantro", "Regular");
+        addPaidTopping(taco, "Onions", "Regular");
+        addPaidTopping(taco, "Tomatoes", "Regular");
+        addPaidTopping(taco, "Jalapeños", "Regular");
+        addPaidTopping(taco, "Radishes", "Regular");
+        addPaidTopping(taco, "Pico de Gallo", "Regular");
+        addPaidTopping(taco, "Guacamole", "Regular");
+
+        String[] sauces = {"Salsa Verde", "Salsa Roja",
+                "Chipotle", "Habanero", "Extra Hot"};
+
+        //ask about each available sauce
+        for (String sauce : sauces) {
+            System.out.print("Add " + sauce + "? (y/n): ");
+
+            if (scanner.nextLine().trim().equalsIgnoreCase("y")) {
+                taco.addSauce(sauce);
+            }
+        }
+        //display available sides
+        System.out.println("=========SELECT SIDES========");
+
+        String[] sides = {"lime wedges", "crema"};
+
+        for (String side : sides) {
+            System.out.println("Add " + side + "? (y/n): ");
+
+            if (scanner.nextLine().trim().equalsIgnoreCase("y")) {
+                taco.addSide(side);
+            }
+        }
+        //ask again if custo wants the taco covered
+        System.out.println("Covered in salsa and queso? (y/n: ");
+
+        boolean covered = scanner.nextLine().trim().equalsIgnoreCase("y");
+
+        taco.setCovered(covered);
+
+        //add the completed taco to the order
+        currentOrder.addProduct(taco);
+
+        System.out.println("Taco added successfully!!!");
+    }
+
+    private void addPaidTopping(Taco taco, String name, String category) {
+
+        //ask whether the customer wants this topping
+        System.out.println("Add " + name + "? (y/n): ");
+
+        String choice = scanner.nextLine().trim();
+
+        if (choice.equalsIgnoreCase("y")) {
+
+            //add the selected topping to the taco
+            taco.addTopping(new Topping(name, category, false));
+
+            //ask if the customer wants an extra portion
+            System.out.println("Extra " + name + "? (y/n: ");
+            String extraChoice = scanner.nextLine().trim();
+
+            if (extraChoice.equalsIgnoreCase("y")) {
+
+                //add an extra portion of the selected topping
+                taco.addTopping(new Topping(name, category, true));
+            }
         }
     }
 }

@@ -50,13 +50,13 @@ public class Topping {
                 //checkthe size to see determine the extra meat charge
                 if (size.equalsIgnoreCase("single Taco")) {
                     //add $0.50 to the existing meat price
-                    price = price.add(new BigDecimal("0.50"));
+                    price = new BigDecimal("0.50");
                 } else if (size.equalsIgnoreCase("3-Taco Plate")) {
                     //add 1.00
-                    price = price.add(new BigDecimal("1.00"));
+                    price = new BigDecimal("1.00");
                 } else if (size.equalsIgnoreCase("Burrito")) {
                     //add 1.50
-                    price = price.add(new BigDecimal("1.50"));
+                    price = new BigDecimal("1.50");
                 }
             }
         } else if (category.equalsIgnoreCase("Cheese")) {
@@ -72,12 +72,12 @@ public class Topping {
             if (extra) {
                 if (size.equalsIgnoreCase("single Taco")) {
                     //add 0.30
-                    price = price.add(new BigDecimal("0.30"));
+                    price = new BigDecimal("0.30");
                 } else if (size.equalsIgnoreCase("3-Taco Plate")) {
                     //add 0.60
-                    price = price.add(new BigDecimal("0.60"));
+                    price = new BigDecimal("0.60");
                 } else if (size.equalsIgnoreCase("Burrito")) {
-                    price = price.add(new BigDecimal("0.90"));
+                    price = new BigDecimal("0.90");
                 }
             }
         }

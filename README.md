@@ -101,4 +101,13 @@ Throughout this capstone project, I developed a better understanding of:
 - File handling
 - Git version control
 
-This project helped me understand how individual Java classes and methods work together to create a functional business application.
+This project helped me understand how individual Java classes and methods work together to create a functional business application.## Application Screenshots
+
+### Home Screen
+![Home Screen](screenshots/home-screen.png)
+
+### Order Screen
+![Order Screen](screenshots/order-screen.png)
+
+### Checkout Screen
+![Checkout Screen](screenshots/checkout-screen.png)

@@ -82,7 +82,14 @@ public class UserInterface {
                 case "1" -> System.out.println("Adding taco");
                 case "2" -> addDrink();
                 case "3" -> addChipsAndSalsa();
-                case "4" -> System.out.println("Checkout");
+                case "4" -> {
+                    checkout();
+
+                    //return to the home screen if the order is completed or canceled
+                    if (currentOrder == null){
+                        return;
+                    }
+                }
                 case "0" -> {
                     //discard the customers current order
                     currentOrder = null;
@@ -165,6 +172,39 @@ public class UserInterface {
         currentOrder.addProduct(chips);
 
         System.out.println("Chips & salsa added successfully!!");
+    }
+    private void checkout() {
+
+        //prevent customers from checking out with an empty order
+        if (currentOrder.isEmpty()){
+            System.out.println("Cannot checkout with an empty order.");
+            return;
+        }
+        //display the customers final order
+        System.out.println("=======CHECKOUT=====");
+        System.out.println(currentOrder.getDescription());
+
+        //ask the cashier to confirm or cancel
+        System.out.println("1) confirm Order");
+        System.out.println("0) Cancel Order");
+        System.out.println("Enter your selection: ");
+
+        String choice = scanner.nextLine().trim();
+        switch (choice){
+            case "1" ->{
+                //save the completed order as a receipt
+                receiptFileManager.saveReceipt(currentOrder);
+
+                //clear the customers order
+                currentOrder = null;
+            }
+            case "0" -> {
+                //discard the order without saving a receipt
+                currentOrder = null;
+                System.out.println("Order Canceled");
+            }
+            default -> System.out.println("Invalid selection");
+        }
     }
 }
 

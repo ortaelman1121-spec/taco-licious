@@ -30,27 +30,62 @@ public class UserInterface {
     }
 
     private void homeScreen() {
+        while (true) {
 
-        //display the home menu
-        System.out.println("====================================");
-        System.out.println("    WELCOME TO TACO-LICIOUS");
-        System.out.println("1) new order");
-        System.out.println("0) Exit");
-        System.out.println("Enter your selection: ");
-        //read the cashiers selection
-        String choice = scanner.nextLine().trim();
-        switch (choice) {
-            case "1" -> {
-                //create a new customer order
-                currentOrder = new Order();
-                System.out.println("New order started!");
+            //display the home menu
+            System.out.println("====================================");
+            System.out.println("    WELCOME TO TACO-LICIOUS");
+            System.out.println("1) new order");
+            System.out.println("0) Exit");
+            System.out.println("Enter your selection: ");
+            //read the cashiers selection
+            String choice = scanner.nextLine().trim();
+            switch (choice) {
+                case "1" -> {
+                    //create a new customer order
+                    currentOrder = new Order();
+
+                    //display the order menu
+                    orderScreen();
+                }
+
+                case "0" -> {
+                    System.out.println("Thank you for visiting TACO-LICIOUS!");
+                    return;
+                }
+
+                default -> System.out.println("Invalid selection.");
             }
+        }
+    }
 
-            case "0" -> {
-                System.out.println("Thank you for visiting TACO-LICIOUS!");
+    private void orderScreen() {
+        while (true) {
+            //display the order menu
+            System.out.println("========ORDER SCREEN======");
+            System.out.println("1) add Taco");
+            System.out.println("2) add Drink");
+            System.out.println("3) add Chips & Salsa");
+            System.out.println("4) Checkout");
+            System.out.println("0) Cancel Order");
+            System.out.println("Enter your selection");
+            //read the cashiers selection
+            String choice = scanner.nextLine().trim();
+
+            switch (choice) {
+                case "1" -> System.out.println("Adding taco");
+                case "2" -> System.out.println("Adding Drink");
+                case "3" -> System.out.println("Adding Chips & Salsa");
+                case "4" -> System.out.println("Checkout");
+                case "0" -> {
+                    //discard the customers current order
+                    currentOrder = null;
+
+                    System.out.println("Order canceled.");
+                    return;
+                }
+                default -> System.out.println("Invalid selection.");
             }
-
-            default -> System.out.println("Invalid selection.");
         }
     }
 }
